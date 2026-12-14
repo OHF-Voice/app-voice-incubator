@@ -42,7 +42,7 @@
   ("0afaa1"), or a word the pronunciation dictionary doesn't have (English).
 - **Music Assistant accounts** on the People page: set a username to search and
   play music from that person's sources (OHF-Voice/voice-incubator#64).
-- **Spanish hears "decime":** decir said to *vos*, as in Argentina and Uruguay
+- **Spanish hears "decime":** decir said to _vos_, as in Argentina and Uruguay
   -- "decime la temperatura", "decile a la cocina que...", "decilo otra vez" --
   beside "dime" (OHF-Voice/voice-incubator#59).
 - **A room in a Home Assistant sentence trigger, by meaning:** "spiel WDR 4 in
