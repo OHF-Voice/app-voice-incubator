@@ -1,5 +1,56 @@
 # Changelog
 
+## 0.3.10
+
+- **Sessions labeled with their wake word:** was the wake word **Said** or **Not
+  said** -- a false wake, or a rejection that was right or wrong -- pressed on
+  the session's row in the list, or on its page. Labeled sessions are kept until
+  deleted (beyond the limit, and through Clear). The Sessions page shows all,
+  the wake words rejected, or the labeled, and **Download** zips the kept
+  sessions shown, recent or not: each one's audio and trace, and
+  `metadata.jsonl` with a line for each (its label, wake word, how Kaldi and the
+  second opinion judged it, who said it, what was heard). One session downloads
+  from its page.
+- **Sessions played from the list,** with who said it. A kept session's row has
+  a play button, and plays at about one loudness (satellites' recordings are
+  often quiet), one at a time. Its speaker shows by name, in their ring color,
+  or as Unknown when their voice wasn't recognized.
+- **Speech-to-text starts after the wake word**, where Voice Support places its
+  end: where Parakeet finds "okay nabu" ending, never before Kaldi's end of it,
+  and after a refusal the second opinion overturned, no more than 0.3 s before
+  the detection. A command that ends before that is found doesn't wait for it:
+  it starts 20 ms after Kaldi's end. It started at Kaldi's end, and Home
+  Assistant Cloud now and then heard the end of "Nabu" as a word ("Move. How
+  many days until..."). A session's page says where it started.
+- **A template's wrapped lines are said as one sentence.** A reply from a Home
+  Assistant template whose lines are wrapped and indented ("is 3 degrees and
+  cloudy" over five lines) was said a line at a time, with pauses between them
+  and a lone stop at the end (OHF-Voice/apps#26). Its lines are joined back up,
+  as Piper's own server does. A line after one that ends a sentence, one
+  starting with a bullet or a number, and a blank line still start anew.
+  Streamed replies too.
+- **Auto names** (Names page): voice hears what Assist would -- each device
+  exposed to Assist by its Home Assistant name and aliases, each area and floor,
+  and the library's commands for them, each version at least one device can
+  carry out. Nothing is saved: it follows Home Assistant as it changes, and the
+  names given on the Names page come back when it is turned off. Unlocking and
+  opening covers come only with **Unlock and open** on. A whole house name two
+  devices have is heard for neither. A command auto names added is saved once
+  changed (turned off in an area, say); deleted, it is saved turned off
+  (OHF-Voice/voice-incubator#19, OHF-Voice/voice-incubator#23).
+- **"May be misheard"** on the Names page: a device name with a code in it
+  ("0afaa1"), or a word the pronunciation dictionary doesn't have (English).
+- **Music Assistant accounts** on the People page: set a username to search and
+  play music from that person's sources (OHF-Voice/voice-incubator#64).
+- **Spanish hears "decime":** decir said to _vos_, as in Argentina and Uruguay
+  -- "decime la temperatura", "decile a la cocina que...", "decilo otra vez" --
+  beside "dime" (OHF-Voice/voice-incubator#59).
+- **A room in a Home Assistant sentence trigger, by meaning:** "spiel WDR 4 in
+  der Küche" ran nothing when the trigger sentence closest in meaning had a
+  value list's room in it ("spiel wdr 4 in Küche"): "heard area Küche, which it
+  doesn't take" (OHF-Voice/voice-incubator#57). A room that sentence says is
+  taken. A room it doesn't say still runs nothing.
+
 ## 0.3.9
 
 - **Timer ringing switch.** Each satellite has a Timer ringing switch in Home
