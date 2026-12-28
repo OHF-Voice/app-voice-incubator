@@ -1,5 +1,60 @@
 # Changelog
 
+## 0.3.13
+
+- **Asked for the command after a pause.** Someone who says the wake word
+  and waits to hear they were heard is asked for the command: when nobody
+  speaks 2 s after it, the satellite plays a new sound, three steps up,
+  softly, and goes on listening, so the command can be said then or over
+  the sound. Voice Support now has Home Assistant ask with a spoken
+  "Uh-huh?", ending speech-to-text and listening again; here nothing said
+  over the sound is lost, and speech-to-text doesn't hear the sound's echo
+  (unless someone talks over it). On wherever the call's sounds play, but
+  not at night: **Ask after a pause** and how long to wait are under End of
+  speech on the Settings page, and an area may have its own.
+- **The intercom: who speaks is heard, and no squeal.** A quiet room's noise
+  on the Voice PE's microphone was louder than what the intercom took for
+  someone speaking. Whichever satellite was heard first kept the floor on
+  its noise alone, so its room's noise came through at full volume and the
+  person actually speaking was turned down: far away, under noise. Someone
+  speaking is now told from each room's own noise, a satellite's echo of the
+  other isn't taken for a voice, and with nobody speaking both rooms are
+  faint rather than open, which is what let the two ring. A squeal that
+  starts anyway is cut within a moment and kept away for the rest of the
+  intercom. Rumble below a voice is left out.
+- **A stray word before the command is left out.** Speech-to-text sometimes
+  hears the end of "Nabu" as a word of its own ("Blue. What's the
+  weather?"). When the whole transcript matches no command, it is matched
+  again without a word or two set apart at its start, as built-in answers
+  already were; words run into the command ("don't turn on ...") are never
+  left out. A first "and" ("And turn off the lights.") is no longer taken
+  for two commands said together.
+- **Sessions: a near miss doesn't open the session.** On the Sessions
+  list, a click just beside a row's play button plays or pauses it, and one
+  beside Said / Not said does nothing: labeling no longer drops you out of
+  the list. A click on the rest of the row still opens the session.
+- **Spanish: "la", "los" and "las" are articles.** After a command to the
+  fan, "enciende la luz del estudio" was heard as "enciende ventilador luz
+  del estudio" and turned on the fan. Only "lo" and "eso" stand for what was
+  last spoken of now.
+- **Spanish: soundtracks.** "Pon la banda sonora de Interstellar" searched
+  for an artist named "sonora de interstellar": "banda" is a band too.
+  "Banda sonora de" and "BSO de" ask for an album now.
+- **Music found without what its title has in brackets:** "Interstellar"
+  didn't find "Interstellar (Original Motion Picture Soundtrack)". A title is
+  compared without its brackets too, and one just as it was said still wins.
+- **The conversation agent gets ready while you speak.** As Home
+  Assistant's own Assist does, the agent that will answer (the home's, or
+  the one that asked a question) is told to prepare once the wake word is
+  taken. One that prepares, a local LLM say, can answer sooner; others are
+  unchanged.
+- **Sentence triggers: the sentence said is the one sent.** In an automation
+  with a sentence for each radio station, each taking the same lists of
+  rooms ("spiel wdr 4 im {area:raum1} und {area:raum2}", "spiel springsteen
+  fm im ..."), Home Assistant was sent the first station's sentence with
+  the rooms said, so that station's trigger ran. Now it is sent the
+  sentence the words heard match.
+
 ## 0.3.12
 
 - **Meaning and the GLiNER fallback work again:** 0.3.11's images were
